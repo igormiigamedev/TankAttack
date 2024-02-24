@@ -4,14 +4,41 @@
 
 #include "CoreMinimal.h"
 #include "BasePawn.h"
+#include "InputActionValue.h"
 #include "PlayerTank.generated.h"
 
 /**
  * 
  */
+
+class UInputMappingContext;
+class UInputAction;
+
 UCLASS()
 class TANKATTACK_API APlayerTank : public ABasePawn
 {
 	GENERATED_BODY()
 	
+public:
+	APlayerTank();
+
+	// Called to bind functionality to input
+	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
+
+private:
+
+
+protected:
+#pragma region /** Input */
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Enhanced Input")
+	UInputMappingContext* InputMapping;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Enhanced Input")
+	UInputAction* MoveAction;
+#pragma endregion
+	virtual void BeginPlay();
+
+	/** Called for movement input */
+	void Move(const FInputActionValue& Value);
+
 };
