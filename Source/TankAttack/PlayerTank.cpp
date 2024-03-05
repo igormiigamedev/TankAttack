@@ -3,11 +3,10 @@
 
 #include "PlayerTank.h"
 #include "Engine/LocalPlayer.h"
-//#include "InputMappingContext.h"
+#include "Kismet/GameplayStatics.h"
 #include "Components/InputComponent.h"
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
-//#include "InputActionValue.h"
 
 
 APlayerTank::APlayerTank()
@@ -84,9 +83,12 @@ void APlayerTank::Move(const FInputActionValue& Value)
 		AddMovementInput(RightDirection, MovementVector.X);
 		*/
 
+		
+		float SpeedCombo = speed * UGameplayStatics::GetWorldDeltaSeconds(this);
+
 		FVector DeltaLocation (0.f);
-		DeltaLocation.Y = (MovementVector.X);
-		DeltaLocation.X = (MovementVector.Y);
+		DeltaLocation.Y = (MovementVector.X * SpeedCombo);
+		DeltaLocation.X = (MovementVector.Y * SpeedCombo);
 
 		AddActorLocalOffset(DeltaLocation);
 

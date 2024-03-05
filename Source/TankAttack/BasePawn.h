@@ -15,15 +15,6 @@ public:
 	// Sets default values for this pawn's properties
 	ABasePawn();
 
-	UPROPERTY(VisibleAnywhere)
-	int32 VisibleAnyWhereInt = 12;
-
-	UPROPERTY(EditAnywhere)
-	int32 EditAnyWhere = 22;
-
-	UPROPERTY(VisibleInstanceOnly)
-	int32 VisibleInstanceOnlyInt = 11;
-
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	float speed = 400.f;
 

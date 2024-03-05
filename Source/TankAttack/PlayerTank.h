@@ -26,7 +26,8 @@ public:
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
 
 private:
-
+	//UPROPERTY(Category = "Movement")
+	//float Speed;
 
 protected:
 #pragma region /** Input */
