@@ -17,12 +17,13 @@ public:
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	float speed = 400.f;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	float TurnRate = 50.f;
 
 protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
 
-private:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components", meta = (AllowPrivateAccess = "true"))
 	class UCapsuleComponent* CapsuleComp;
 	UPROPERTY(VisibleAnywhere,BlueprintReadOnly , Category = "Components", meta = (AllowPrivateAccess = "true"))
@@ -31,6 +32,9 @@ private:
 	UStaticMeshComponent* TurretMesh;
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components", meta = (AllowPrivateAccess = "true"))
 	USceneComponent* ProjectileSpawnPoint;
+
+private:
+
 
 public:
 	// Called every frame
