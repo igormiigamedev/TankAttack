@@ -58,25 +58,36 @@ void APlayerTank::Move(const FInputActionValue& Value)
 
 	if (Controller != nullptr)
 	{
-		float SpeedCombo = speed * UGameplayStatics::GetWorldDeltaSeconds(this);
-		FVector DeltaLocation (0.f);
-
-		DeltaLocation.Y = (DirectionMovementVector.X * SpeedCombo);
-		DeltaLocation.X = (DirectionMovementVector.Y * SpeedCombo);
-
-		AddActorLocalOffset(DeltaLocation, true);
-		//UE_LOG(LogTemp, Warning, TEXT("Value: X: %f , Y: %f"), DeltaLocation.X, DeltaLocation.Y);	
+		MoveAtDirection(DirectionMovementVector);
+		RotateMeshAtDirection(DirectionMovementVector, BaseMesh);
 	}
 }
 
 void APlayerTank::Look(const FInputActionValue& Value)
 {
-	//No exemplo foi usado como Turn (A e D) e não look, rever
-
 	FVector2D LookAxisVector = Value.Get<FVector2D>();
-	FVector targetVector = FVector(-1*LookAxisVector.Y, LookAxisVector.X, 0); // For some reason I had to swap Y with X and negative the current x' to rotate it correctly
+	LookAxisVector.Y = -1 * LookAxisVector.Y; // For some reason I had to negate Y to get the rotation right
+
+	RotateMeshAtDirection(LookAxisVector, TurretMesh);
+}
+
+void APlayerTank::MoveAtDirection(FVector2D DirectionMovementVector)
+{
+	float SpeedCombo = speed * UGameplayStatics::GetWorldDeltaSeconds(this);
+	FVector DeltaLocation(0.f);
+
+	DeltaLocation.Y = (DirectionMovementVector.X * SpeedCombo);
+	DeltaLocation.X = (DirectionMovementVector.Y * SpeedCombo);
+
+	AddActorLocalOffset(DeltaLocation, true);
+}
+
+void APlayerTank::RotateMeshAtDirection(FVector2D DirectionVector, UStaticMeshComponent* MeshToRotate)
+{
+	FVector targetVector = FVector(DirectionVector.Y, DirectionVector.X, 0); // For some reason I had to swap Y with X
 	FRotator DesiredRotation = FRotationMatrix::MakeFromX(targetVector).Rotator();
 
-	TurretMesh->SetWorldRotation(DesiredRotation);
-	
+	MeshToRotate->SetWorldRotation(DesiredRotation);
+	//UE_LOG(LogTemp, Warning, TEXT("Value: X: %f , Y: %f"), targetVector.X, targetVector.Y);
 }
+

@@ -47,5 +47,7 @@ protected:
 	/** Called for movement input */
 	void Move(const FInputActionValue& Value);
 	void Look(const FInputActionValue& Value);
+	void MoveAtDirection(FVector2D DirectionMovementVector);
+	void RotateMeshAtDirection(FVector2D DirectionVector, UStaticMeshComponent* MeshToRotate);
 
 };
