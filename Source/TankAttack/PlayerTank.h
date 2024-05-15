@@ -24,8 +24,12 @@ public:
 
 	// Called to bind functionality to input
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
+	int MaxTraceDistance = 40000;
+	//UPROPERTY(EditAnyWhere, BlueprintReadOnly, Category = "CrossHair Trace")
+	float TraceRadius = 50.f;
 
 private:
+	APlayerController* PlayerControllerRef;
 
 protected:
 #pragma region /** Input */
@@ -43,10 +47,12 @@ protected:
 
 #pragma endregion
 	virtual void BeginPlay();
+	virtual void Tick(float DeltaTime);
 
 	/** Called for movement input */
 	void Move(const FInputActionValue& Value);
 	void Look(const FInputActionValue& Value);
+	void DrawCrosshair();
 	void MoveAtDirection(FVector2D DirectionMovementVector);
 	void RotateMeshAtDirection(FVector2D DirectionVector, UStaticMeshComponent* MeshToRotate);
 
