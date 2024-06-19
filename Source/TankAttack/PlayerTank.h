@@ -54,6 +54,5 @@ protected:
 	void Look(const FInputActionValue& Value);
 	void DrawCrosshair();
 	void MoveAtDirection(FVector2D DirectionMovementVector);
-	void RotateMeshAtDirection(FVector2D DirectionVector, UStaticMeshComponent* MeshToRotate);
 
 };

@@ -33,22 +33,6 @@ void APlayerTank::BeginPlay()
 void APlayerTank::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
-	// Logic for using the mouse as a crosshair
-	/*
-	if (PlayerControllerRef) {
-		FHitResult HitResult;
-		PlayerControllerRef->GetHitResultUnderCursor(ECollisionChannel::ECC_Visibility, false, HitResult);
-		
-		DrawDebugSphere(
-			GetWorld(),
-			HitResult.ImpactPoint,
-			25.f,
-			12,
-			FColor::Red,
-			false,
-			-1.f);
-	}
-	*/
 }
 
 
@@ -88,7 +72,6 @@ void APlayerTank::Move(const FInputActionValue& Value)
 void APlayerTank::Look(const FInputActionValue& Value)
 {
 	FVector2D LookAxisVector = Value.Get<FVector2D>();
-	LookAxisVector.Y = -1 * LookAxisVector.Y; // For some reason I had to negate Y to get the rotation right
 
 	RotateMeshAtDirection(LookAxisVector, TurretMesh);	
 	DrawCrosshair(); //Draw Line Trace
@@ -125,18 +108,9 @@ void APlayerTank::MoveAtDirection(FVector2D DirectionMovementVector)
 	float SpeedCombo = speed * UGameplayStatics::GetWorldDeltaSeconds(this);
 	FVector DeltaLocation(0.f);
 
-	DeltaLocation.Y = (DirectionMovementVector.X * SpeedCombo);
-	DeltaLocation.X = (DirectionMovementVector.Y * SpeedCombo);
+	DeltaLocation.Y = (DirectionMovementVector.Y * SpeedCombo);
+	DeltaLocation.X = (DirectionMovementVector.X * SpeedCombo);
 
 	AddActorLocalOffset(DeltaLocation, true);
-}
-
-void APlayerTank::RotateMeshAtDirection(FVector2D DirectionVector, UStaticMeshComponent* MeshToRotate)
-{
-	FVector targetVector = FVector(DirectionVector.Y, DirectionVector.X, 0); // For some reason I had to swap Y with X
-	FRotator DesiredRotation = FRotationMatrix::MakeFromX(targetVector).Rotator();
-
-	MeshToRotate->SetWorldRotation(DesiredRotation);
-	//UE_LOG(LogTemp, Warning, TEXT("Value: X: %f , Y: %f"), targetVector.X, targetVector.Y);
 }
 

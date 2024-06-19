@@ -4,6 +4,7 @@
 #include "BasePawn.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/StaticMeshComponent.h"
+#include <Kismet/GameplayStatics.h>
 
 // Sets default values
 ABasePawn::ABasePawn()
@@ -29,6 +30,22 @@ void ABasePawn::BeginPlay()
 {
 	Super::BeginPlay();
 
+}
+
+void ABasePawn::RotateMeshAtDirection(FVector2D DirectionVector, UStaticMeshComponent* MeshToRotate)
+{
+	FVector targetVector = FVector(DirectionVector.X, DirectionVector.Y, 0); // For some reason I had to swap Y with X
+	FRotator DesiredRotation = FRotationMatrix::MakeFromX(targetVector).Rotator();
+
+	//MeshToRotate->SetWorldRotation(DesiredRotation);
+	MeshToRotate->SetWorldRotation(
+		FMath::RInterpTo(
+			MeshToRotate->GetComponentRotation(),
+			DesiredRotation,
+			UGameplayStatics::GetWorldDeltaSeconds(this),
+			25.f)
+	);
+	//UE_LOG(LogTemp, Warning, TEXT("Value: X: %f , Y: %f"), targetVector.X, targetVector.Y);
 }
 
 // Called every frame
