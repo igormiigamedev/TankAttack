@@ -34,6 +34,7 @@ protected:
 	USceneComponent* ProjectileSpawnPoint;
 
 	void RotateMeshAtDirection(FVector2D DirectionVector, UStaticMeshComponent* MeshToRotate);
+	void Fire();
 
 private:
 

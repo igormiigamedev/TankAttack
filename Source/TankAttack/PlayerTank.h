@@ -43,7 +43,7 @@ protected:
 	UInputAction* LookAction;
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Enhanced Input")
-	UInputAction* blabla;
+	UInputAction* FireAction;
 
 #pragma endregion
 	virtual void BeginPlay();

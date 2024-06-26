@@ -34,7 +34,7 @@ void ABasePawn::BeginPlay()
 
 void ABasePawn::RotateMeshAtDirection(FVector2D DirectionVector, UStaticMeshComponent* MeshToRotate)
 {
-	FVector targetVector = FVector(DirectionVector.X, DirectionVector.Y, 0); // For some reason I had to swap Y with X
+	FVector targetVector = FVector(DirectionVector.X, DirectionVector.Y, 0); 
 	FRotator DesiredRotation = FRotationMatrix::MakeFromX(targetVector).Rotator();
 
 	//MeshToRotate->SetWorldRotation(DesiredRotation);
@@ -46,6 +46,12 @@ void ABasePawn::RotateMeshAtDirection(FVector2D DirectionVector, UStaticMeshComp
 			25.f)
 	);
 	//UE_LOG(LogTemp, Warning, TEXT("Value: X: %f , Y: %f"), targetVector.X, targetVector.Y);
+}
+
+void ABasePawn::Fire()
+{
+	UE_LOG(LogTemp, Warning, TEXT("Fire"));
+	DrawDebugSphere(GetWorld(),ProjectileSpawnPoint->GetComponentLocation(), 25.f, 12, FColor::Red, false, 3.f);
 }
 
 // Called every frame
