@@ -16,11 +16,11 @@ void ATower::Tick(float DeltaTime)
 		if (Distance <= FireRange)
 		{
 			FVector ToTarget = PlayerTank->GetActorLocation() - GetActorLocation();
-			FVector2D LookAtRotation;
-			LookAtRotation.X = ToTarget.X;
-			LookAtRotation.Y = ToTarget.Y;
+			FVector2D LookAtDirection;
+			LookAtDirection.X = ToTarget.X;
+			LookAtDirection.Y = ToTarget.Y;
 
-			RotateMeshAtDirection(LookAtRotation, TurretMesh);
+			RotateMeshAtDirection(LookAtDirection, TurretMesh);
 		}
 	}
 
